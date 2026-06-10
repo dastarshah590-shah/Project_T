@@ -1,0 +1,41 @@
+@model InventoryWarehouse
+
+@{
+    ViewData["Title"] = "Delete Warehouse";
+    var hasHistory = Model.StockLevels.Any() || Model.InventoryTransactions.Any();
+}
+
+<section class="page-header">
+    <div>
+        <p class="section-label">Inventory</p>
+        <h1>Delete Warehouse</h1>
+    </div>
+</section>
+
+<section class="content-panel">
+    <p>
+        @if (hasHistory)
+        {
+            <span>This warehouse has stock or transaction history, so it will be deactivated instead of removed.</span>
+        }
+        else
+        {
+            <span>This warehouse has no inventory history and can be removed.</span>
+        }
+    </p>
+    <dl class="row detail-list">
+        <dt class="col-sm-3">Warehouse</dt>
+        <dd class="col-sm-9">@Model.DisplayName</dd>
+        <dt class="col-sm-3">Location</dt>
+        <dd class="col-sm-9">@Model.Location</dd>
+        <dt class="col-sm-3">Stock Records</dt>
+        <dd class="col-sm-9">@Model.StockLevels.Count</dd>
+        <dt class="col-sm-3">Transactions</dt>
+        <dd class="col-sm-9">@Model.InventoryTransactions.Count</dd>
+    </dl>
+
+    <form asp-action="DeleteWarehouse" asp-route-id="@Model.InventoryWarehouseId" method="post" class="form-actions">
+        <button type="submit" class="btn btn-danger">Confirm</button>
+        <a class="btn btn-outline-secondary" asp-action="Warehouses">Cancel</a>
+    </form>
+</section>

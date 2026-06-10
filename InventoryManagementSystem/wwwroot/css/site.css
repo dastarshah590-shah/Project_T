@@ -1,0 +1,571 @@
+:root {
+    --app-bg: #fff5f5;
+    --app-bg-strong: #ffe3e3;
+    --app-text: #241114;
+    --app-muted: #795057;
+    --app-border: #f2b9bd;
+    --app-panel: #ffffff;
+    --app-primary: #d71920;
+    --app-primary-dark: #9f1117;
+    --app-primary-soft: #fff0f0;
+    --app-accent: #f59e0b;
+    --app-shadow: rgba(136, 19, 27, 0.14);
+    --app-shadow-strong: rgba(136, 19, 27, 0.24);
+    --motion-fast: 160ms;
+    --motion-med: 320ms;
+    --motion-slow: 760ms;
+}
+
+html {
+    min-height: 100%;
+}
+
+body {
+    background:
+        linear-gradient(135deg, rgba(255, 245, 245, 0.98), rgba(255, 252, 252, 0.98)),
+        repeating-linear-gradient(90deg, rgba(215, 25, 32, 0.05) 0 1px, transparent 1px 72px);
+    color: var(--app-text);
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+body::before {
+    animation: ambientSweep 16s linear infinite;
+    background: repeating-linear-gradient(
+        115deg,
+        transparent 0 48px,
+        rgba(215, 25, 32, 0.05) 48px 49px,
+        transparent 49px 96px
+    );
+    content: "";
+    inset: 0;
+    pointer-events: none;
+    position: fixed;
+    z-index: -1;
+}
+
+a {
+    text-decoration: none;
+}
+
+header {
+    animation: headerDrop var(--motion-slow) ease both;
+    box-shadow: 0 10px 28px rgba(136, 19, 27, 0.08);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+}
+
+.app-shell {
+    max-width: 1180px;
+}
+
+.app-navbar {
+    min-height: 64px;
+}
+
+.navbar-brand {
+    color: var(--app-primary);
+    position: relative;
+    transition: color var(--motion-fast) ease, transform var(--motion-fast) ease;
+}
+
+.navbar-brand:hover,
+.navbar-brand:focus {
+    color: var(--app-primary-dark);
+    transform: translateY(-1px);
+}
+
+.nav-link {
+    color: var(--app-muted);
+    position: relative;
+    transition: color var(--motion-fast) ease, transform var(--motion-fast) ease;
+}
+
+.nav-link::after {
+    background: var(--app-primary);
+    border-radius: 999px;
+    bottom: 4px;
+    content: "";
+    height: 2px;
+    left: 0.5rem;
+    position: absolute;
+    right: 0.5rem;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--motion-med) ease;
+}
+
+.nav-link:hover,
+.nav-link:focus {
+    color: var(--app-primary);
+    transform: translateY(-1px);
+}
+
+.nav-link:hover::after,
+.nav-link:focus::after {
+    transform: scaleX(1);
+}
+
+.app-main {
+    animation: pageRise var(--motion-slow) ease both;
+    padding: 32px 0 48px;
+}
+
+.page-header,
+.panel-heading {
+    align-items: center;
+    display: flex;
+    gap: 16px;
+    justify-content: space-between;
+    margin-bottom: 24px;
+}
+
+.page-header {
+    animation: slideReveal var(--motion-slow) ease both;
+}
+
+.page-header h1,
+.login-panel h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+.panel-heading h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+.section-label {
+    color: var(--app-primary);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0;
+    margin: 0 0 4px;
+    text-transform: uppercase;
+}
+
+.header-actions,
+.form-actions,
+.table-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: flex-end;
+}
+
+.metric-grid {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    margin-bottom: 24px;
+}
+
+.module-grid {
+    display: grid;
+    gap: 12px;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    margin-bottom: 24px;
+}
+
+.module-grid a {
+    background: linear-gradient(180deg, #ffffff, var(--app-primary-soft));
+    border: 1px solid var(--app-border);
+    border-radius: 8px;
+    color: var(--app-primary);
+    font-weight: 700;
+    overflow: hidden;
+    padding: 14px 16px;
+    position: relative;
+    transition: border-color var(--motion-fast) ease, box-shadow var(--motion-med) ease, color var(--motion-fast) ease, transform var(--motion-med) ease;
+}
+
+.module-grid a::before {
+    animation: sheen 4.8s ease-in-out infinite;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.85), transparent);
+    content: "";
+    inset: 0;
+    position: absolute;
+    transform: translateX(-120%);
+}
+
+.module-grid a:hover,
+.module-grid a:focus {
+    border-color: var(--app-primary);
+    box-shadow: 0 14px 34px var(--app-shadow);
+    color: var(--app-primary-dark);
+    transform: translateY(-4px);
+}
+
+.inventory-grid {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    margin-bottom: 24px;
+}
+
+.metric-card,
+.content-panel,
+.form-panel,
+.login-panel {
+    background: var(--app-panel);
+    border: 1px solid var(--app-border);
+    border-radius: 8px;
+    box-shadow: 0 12px 30px var(--app-shadow);
+    position: relative;
+    transition: border-color var(--motion-fast) ease, box-shadow var(--motion-med) ease, transform var(--motion-med) ease;
+}
+
+.metric-card::before,
+.content-panel::before,
+.form-panel::before,
+.login-panel::before {
+    background: linear-gradient(90deg, var(--app-primary), #ff6b6b, var(--app-accent));
+    border-radius: 8px 8px 0 0;
+    content: "";
+    height: 3px;
+    left: -1px;
+    position: absolute;
+    right: -1px;
+    top: -1px;
+}
+
+.metric-card:hover,
+.content-panel:hover,
+.form-panel:hover,
+.login-panel:hover {
+    border-color: rgba(215, 25, 32, 0.48);
+    box-shadow: 0 18px 42px var(--app-shadow-strong);
+    transform: translateY(-3px);
+}
+
+.metric-card {
+    overflow: hidden;
+    padding: 20px;
+}
+
+.metric-card::after {
+    animation: redRail 3.4s ease-in-out infinite;
+    background: linear-gradient(180deg, rgba(215, 25, 32, 0), rgba(215, 25, 32, 0.22), rgba(215, 25, 32, 0));
+    content: "";
+    height: 120%;
+    position: absolute;
+    right: 14px;
+    top: -10%;
+    width: 4px;
+}
+
+.metric-card span {
+    color: var(--app-muted);
+    display: block;
+    font-size: 0.875rem;
+    margin-bottom: 8px;
+}
+
+.metric-card strong {
+    color: var(--app-primary-dark);
+    font-size: 2rem;
+}
+
+.content-panel,
+.form-panel {
+    padding: 24px;
+}
+
+.form-panel {
+    max-width: 900px;
+}
+
+.form-actions {
+    justify-content: flex-start;
+    margin-top: 24px;
+}
+
+.empty-state {
+    color: var(--app-muted);
+    margin: 24px 0 0;
+}
+
+.login-wrap {
+    display: grid;
+    min-height: calc(100vh - 160px);
+    place-items: center;
+}
+
+.login-panel {
+    padding: 32px;
+    width: min(100%, 420px);
+}
+
+.btn-primary {
+    background-color: var(--app-primary);
+    border-color: var(--app-primary);
+    box-shadow: 0 10px 24px var(--app-shadow);
+    transition: background-color var(--motion-fast) ease, border-color var(--motion-fast) ease, box-shadow var(--motion-med) ease, transform var(--motion-fast) ease;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background-color: var(--app-primary-dark);
+    border-color: var(--app-primary-dark);
+    box-shadow: 0 14px 30px var(--app-shadow-strong);
+    transform: translateY(-2px);
+}
+
+.btn-outline-primary {
+    border-color: var(--app-primary);
+    color: var(--app-primary);
+}
+
+.btn-outline-primary:hover,
+.btn-outline-primary:focus {
+    background-color: var(--app-primary);
+    border-color: var(--app-primary);
+    color: #ffffff;
+}
+
+.btn,
+.btn-outline-secondary,
+.btn-outline-danger,
+.btn-outline-success {
+    transition: background-color var(--motion-fast) ease, border-color var(--motion-fast) ease, box-shadow var(--motion-med) ease, color var(--motion-fast) ease, transform var(--motion-fast) ease;
+}
+
+.btn:hover,
+.btn:focus {
+    transform: translateY(-2px);
+}
+
+.table {
+    --bs-table-bg: transparent;
+}
+
+.table th {
+    color: var(--app-muted);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.table tbody tr {
+    border-color: rgba(215, 25, 32, 0.1);
+    transition: background-color var(--motion-fast) ease, box-shadow var(--motion-fast) ease, transform var(--motion-fast) ease;
+}
+
+.table tbody tr:hover {
+    background: rgba(255, 240, 240, 0.85);
+    box-shadow: inset 3px 0 0 var(--app-primary);
+    transform: translateX(3px);
+}
+
+.form-control,
+.form-select {
+    border-color: var(--app-border);
+    transition: border-color var(--motion-fast) ease, box-shadow var(--motion-fast) ease, transform var(--motion-fast) ease;
+}
+
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+    border-color: var(--app-primary);
+    box-shadow: 0 0 0 0.2rem rgba(215, 25, 32, 0.18);
+}
+
+.form-control:hover,
+.form-select:hover {
+    transform: translateY(-1px);
+}
+
+.form-check-input:checked {
+    background-color: var(--app-primary);
+    border-color: var(--app-primary);
+}
+
+.detail-list {
+    margin-bottom: 0;
+}
+
+.status-pill {
+    border: 1px solid var(--app-border);
+    border-radius: 999px;
+    display: inline-flex;
+    font-size: 0.78rem;
+    font-weight: 700;
+    line-height: 1;
+    padding: 6px 10px;
+    transition: box-shadow var(--motion-med) ease, transform var(--motion-fast) ease;
+}
+
+.status-pill:hover {
+    transform: translateY(-1px);
+}
+
+.status-pill.is-synced {
+    background: #e8f5ee;
+    border-color: #b7dfc8;
+    color: #17603a;
+}
+
+.status-pill.is-pending {
+    background: #fff6e5;
+    border-color: #f0ce87;
+    color: #8a5a00;
+}
+
+.status-pill.is-low {
+    animation: lowStockPulse 1.8s ease-in-out infinite;
+    background: #fdeceb;
+    border-color: #f3b6b1;
+    color: #a3342b;
+}
+
+.motion-ready .page-header,
+.motion-ready .module-grid a,
+.motion-ready .metric-card,
+.motion-ready .content-panel,
+.motion-ready .form-panel,
+.motion-ready .login-panel,
+.motion-ready .table tbody tr {
+    opacity: 0;
+    translate: 0 18px;
+}
+
+.motion-ready .is-visible {
+    opacity: 1;
+    translate: 0 0;
+    transition: opacity var(--motion-slow) cubic-bezier(0.2, 0.8, 0.2, 1), translate var(--motion-slow) cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition-delay: var(--motion-delay, 0ms);
+}
+
+@keyframes ambientSweep {
+    from {
+        transform: translateX(-80px);
+    }
+
+    to {
+        transform: translateX(80px);
+    }
+}
+
+@keyframes headerDrop {
+    from {
+        opacity: 0;
+        transform: translateY(-18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pageRise {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideReveal {
+    from {
+        opacity: 0;
+        transform: translateX(-16px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes sheen {
+    0%,
+    48% {
+        transform: translateX(-120%);
+    }
+
+    72%,
+    100% {
+        transform: translateX(120%);
+    }
+}
+
+@keyframes redRail {
+    0%,
+    100% {
+        opacity: 0.4;
+        transform: translateY(-8px);
+    }
+
+    50% {
+        opacity: 1;
+        transform: translateY(8px);
+    }
+}
+
+@keyframes lowStockPulse {
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 rgba(215, 25, 32, 0.28);
+    }
+
+    50% {
+        box-shadow: 0 0 0 8px rgba(215, 25, 32, 0);
+    }
+}
+
+@media (max-width: 768px) {
+    .page-header,
+    .panel-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .header-actions,
+    .table-actions {
+        justify-content: flex-start;
+    }
+
+    .metric-grid,
+    .module-grid,
+    .inventory-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .content-panel,
+    .form-panel,
+    .login-panel {
+        padding: 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 1ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 1ms !important;
+    }
+
+    .motion-ready .page-header,
+    .motion-ready .module-grid a,
+    .motion-ready .metric-card,
+    .motion-ready .content-panel,
+    .motion-ready .form-panel,
+    .motion-ready .login-panel,
+    .motion-ready .table tbody tr {
+        opacity: 1;
+        translate: 0 0;
+    }
+}

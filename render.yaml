@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: inventory-management-system
+    env: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    autoDeploy: true
+    healthCheckPath: /
+    envVars:
+      - key: ASPNETCORE_URLS
+        value: http://0.0.0.0:8080
+      - key: DatabaseProvider
+        value: Sqlite
+      - key: ConnectionStrings__SqliteConnection
+        value: Data Source=inventory-management.db

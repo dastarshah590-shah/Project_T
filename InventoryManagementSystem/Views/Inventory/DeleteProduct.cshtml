@@ -1,0 +1,41 @@
+@model InventoryProduct
+
+@{
+    ViewData["Title"] = "Delete Inventory Product";
+    var hasHistory = Model.StockLevels.Any() || Model.InventoryTransactions.Any();
+}
+
+<section class="page-header">
+    <div>
+        <p class="section-label">Inventory</p>
+        <h1>Delete Product</h1>
+    </div>
+</section>
+
+<section class="content-panel">
+    <p>
+        @if (hasHistory)
+        {
+            <span>This product has stock or transaction history, so it will be deactivated instead of removed.</span>
+        }
+        else
+        {
+            <span>This product has no inventory history and can be removed.</span>
+        }
+    </p>
+    <dl class="row detail-list">
+        <dt class="col-sm-3">Product</dt>
+        <dd class="col-sm-9">@Model.DisplayName</dd>
+        <dt class="col-sm-3">Category</dt>
+        <dd class="col-sm-9">@Model.Category</dd>
+        <dt class="col-sm-3">Stock Records</dt>
+        <dd class="col-sm-9">@Model.StockLevels.Count</dd>
+        <dt class="col-sm-3">Transactions</dt>
+        <dd class="col-sm-9">@Model.InventoryTransactions.Count</dd>
+    </dl>
+
+    <form asp-action="DeleteProduct" asp-route-id="@Model.InventoryProductId" method="post" class="form-actions">
+        <button type="submit" class="btn btn-danger">Confirm</button>
+        <a class="btn btn-outline-secondary" asp-action="Products">Cancel</a>
+    </form>
+</section>

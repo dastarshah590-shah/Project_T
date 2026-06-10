@@ -1,0 +1,50 @@
+@model InventoryWarehouse
+
+@{
+    ViewData["Title"] = "Add Warehouse";
+}
+
+<section class="page-header">
+    <div>
+        <p class="section-label">Inventory</p>
+        <h1>Add Warehouse</h1>
+    </div>
+</section>
+
+<section class="form-panel">
+    <form asp-action="CreateWarehouse" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+        <div class="row g-3">
+            <div class="col-md-4">
+                <label asp-for="WarehouseCode" class="form-label"></label>
+                <input asp-for="WarehouseCode" class="form-control" />
+                <span asp-validation-for="WarehouseCode" class="text-danger"></span>
+            </div>
+            <div class="col-md-8">
+                <label asp-for="WarehouseName" class="form-label"></label>
+                <input asp-for="WarehouseName" class="form-control" />
+                <span asp-validation-for="WarehouseName" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Location" class="form-label"></label>
+                <input asp-for="Location" class="form-control" />
+                <span asp-validation-for="Location" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="D365WarehouseId" class="form-label"></label>
+                <input asp-for="D365WarehouseId" class="form-control" />
+                <span asp-validation-for="D365WarehouseId" class="text-danger"></span>
+            </div>
+            <div class="col-12">
+                <div class="form-check">
+                    <input asp-for="IsActive" class="form-check-input" />
+                    <label asp-for="IsActive" class="form-check-label"></label>
+                </div>
+            </div>
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Save</button>
+            <a class="btn btn-outline-secondary" asp-action="Warehouses">Cancel</a>
+        </div>
+    </form>
+</section>
